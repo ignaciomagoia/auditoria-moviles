@@ -217,6 +217,39 @@ const november24And25Operators = [
   operator(name, shift, totalEvents, correctlyAssignedResources, incorrectlyAssignedResources, unassignedResources)
 ))
 
+const november28And29Operators = [
+  ['agostina.cabral', 'A', 1, 1, 0, 0], ['agustina.amaya', 'A', 26, 23, 3, 0], ['deborah.juarez', 'A', 17, 16, 1, 0],
+  ['florencia.ojeda', 'A', 15, 15, 0, 0], ['florencia.rosso', 'A', 12, 11, 1, 0], ['gabriel.diaz', 'A', 15, 14, 1, 0],
+  ['ismael.farias', 'A', 8, 8, 0, 0], ['jazmin.orioni', 'A', 2, 2, 0, 0], ['leandro.iglesias', 'A', 12, 11, 1, 0],
+  ['luciana.antunez', 'A', 4, 4, 0, 0], ['martina.gomez', 'A', 1, 1, 0, 0], ['melisa.bonaldi', 'A', 15, 15, 0, 0],
+  ['milagros.oviedo', 'A', 2, 2, 0, 0], ['nicolas.murua', 'A', 2, 1, 1, 0], ['noelia.farias', 'A', 2, 2, 0, 0],
+  ['noelia.gorosito', 'A', 14, 13, 1, 0], ['rocio.fuentecilla', 'A', 1, 1, 0, 0], ['santiago.guzman', 'A', 27, 26, 1, 0],
+  ['sofia.gonzalez', 'A', 1, 1, 0, 0], ['sofia.rocchelli', 'A', 4, 4, 0, 0], ['sol.maldonado', 'A', 25, 20, 4, 1],
+  ['agustin.diaz', 'C', 2, 2, 0, 0], ['ana.varela', 'C', 7, 7, 0, 0], ['camila.quevedo', 'C', 1, 1, 0, 0],
+  ['carla.lopez', 'C', 1, 1, 0, 0], ['dahyana.zamorano', 'C', 19, 17, 2, 0], ['daiana.mansutti', 'C', 1, 1, 0, 0],
+  ['daniela.gonzalez', 'C', 1, 1, 0, 0], ['facundo.barrionuevo', 'C', 1, 1, 0, 0], ['gonzalo.canut', 'C', 4, 3, 1, 0],
+  ['ismael.farias', 'C', 11, 5, 6, 0], ['iva.merlo', 'C', 13, 13, 0, 0], ['ivon.ocaño', 'C', 29, 27, 2, 0],
+  ['jazmin.orioni', 'C', 26, 22, 4, 0], ['lucia.romero', 'C', 17, 17, 0, 0], ['malena.rosa', 'C', 26, 25, 1, 0],
+  ['maria.jabour', 'C', 8, 7, 1, 0], ['martina.gomez', 'C', 39, 39, 0, 0], ['mayra.matrangulo', 'C', 9, 9, 0, 0],
+  ['milagros.oviedo', 'C', 1, 1, 0, 0], ['nancy.farias', 'C', 2, 2, 0, 0], ['nicolas.murua', 'C', 39, 34, 5, 0],
+  ['noelia.farias', 'C', 20, 19, 1, 0], ['regina.olmedo', 'C', 41, 36, 3, 2], ['sofia.gonzalez', 'C', 7, 6, 1, 0],
+  ['sofia.jabour', 'C', 17, 14, 3, 0], ['yamila.vega', 'C', 1, 1, 0, 0], ['yesica.varela', 'C', 1, 1, 0, 0],
+  ['agostina.cabral', 'E', 32, 30, 1, 1], ['alexander.montaño', 'E', 8, 8, 0, 0], ['camila.quevedo', 'E', 32, 30, 2, 0],
+  ['carla.lopez', 'E', 26, 14, 5, 7], ['daiana.mansutti', 'E', 4, 4, 0, 0], ['daniela.gonzalez', 'E', 28, 23, 4, 1],
+  ['facundo.barrionuevo', 'E', 52, 45, 6, 1], ['gabriel.diaz', 'E', 1, 0, 1, 0], ['guadalupe.nuñez', 'E', 1, 1, 0, 0],
+  ['joaquin.hernandez', 'E', 1, 1, 0, 0], ['julieta.aguirre', 'E', 12, 9, 3, 0], ['leandro.iglesias', 'E', 2, 2, 0, 0],
+  ['luca.bustamante', 'E', 1, 0, 0, 1], ['luciana.antunez', 'E', 1, 1, 0, 0], ['martina.gomez', 'E', 1, 1, 0, 0],
+  ['mayra.matrangulo', 'E', 1, 1, 0, 0], ['melania.moyano', 'E', 4, 2, 2, 0], ['milagros.oviedo', 'E', 29, 19, 8, 2],
+  ['nancy.farias', 'E', 28, 25, 2, 1], ['noelia.farias', 'E', 1, 1, 0, 0], ['sol.maldonado', 'E', 1, 1, 0, 0],
+  ['yamila.vega', 'E', 8, 5, 3, 0], ['yazmin.abrego', 'E', 17, 16, 0, 1], ['yesica.varela', 'E', 17, 15, 1, 1],
+  ['antonella.correa', 'F', 1, 0, 1, 0], ['barbara.gatica', 'F', 11, 10, 1, 0], ['carla.perez', 'F', 4, 4, 0, 0],
+  ['david.bosio', 'F', 17, 16, 1, 0], ['elodina.barrera', 'F', 34, 21, 7, 6], ['gabriel.aguirre', 'F', 9, 2, 7, 0],
+  ['isabel.leiva', 'F', 7, 5, 0, 2], ['martina.torres', 'F', 35, 28, 3, 4], ['mondel.gomez', 'F', 13, 6, 6, 1],
+  ['paola.escalzo', 'F', 5, 4, 1, 0], ['regina.olmedo', 'F', 19, 17, 2, 0], ['santiago.repiso', 'F', 17, 8, 8, 1],
+].map(([name, shift, totalEvents, correctlyAssignedResources, incorrectlyAssignedResources, unassignedResources]) => (
+  operator(name, shift, totalEvents, correctlyAssignedResources, incorrectlyAssignedResources, unassignedResources)
+))
+
 const outsideAdjustments = (rows) => new Map(rows.map(([name, shift, totalEvents, correctlyAssignedResources, incorrectlyAssignedResources, unassignedResources]) => [
   `${name}|${shift}`,
   { totalEvents, correctlyAssignedResources, incorrectlyAssignedResources, unassignedResources },
@@ -272,6 +305,7 @@ const outsideNovember22And23 = outsideAdjustments([
 ])
 
 export const resourceOperatorsByPeriod = {
+  '2026-11-28_2026-11-29': november28And29Operators,
   '2026-11-24_2026-11-25': november24And25Operators,
   '2026-11-22_2026-11-23': excludeOutsideQuadrant(november22And23Operators, outsideNovember22And23),
   '2026-11-16_2026-11-17': excludeOutsideQuadrant(november16And17Operators, outsideNovember16And17),
