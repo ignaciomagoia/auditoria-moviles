@@ -20,6 +20,43 @@ const zones = (entries = {}) => {
 
 export const twoDayResourceReports = [
   {
+    id: '2026-12-02_2026-12-03',
+    label: '02/12 – 03/12',
+    startDate: '2026-12-02',
+    endDate: '2026-12-03',
+    zoneNames,
+    zoneSectionTitle: 'MÓVILES SIN ASIGNAR POR FRECUENCIA',
+    shifts: [
+      { shift: 'A', ...stats(215, 191, 23, 1) },
+      { shift: 'B', ...stats() },
+      { shift: 'C', ...stats(367, 336, 29, 2) },
+      { shift: 'D', ...stats() },
+      { shift: 'E', ...stats(185, 176, 9, 0) },
+      { shift: 'F', ...stats(83, 64, 16, 3) },
+    ],
+    zoneBreakdown: {
+      A: zones({
+        'Norte 1': stats(59, 51, 7, 1), 'Norte 2': stats(3, 3, 0, 0), 'Este 1': stats(44, 39, 5, 0), 'Este 2': stats(32, 29, 3, 0),
+        'Sur 1': stats(20, 17, 3, 0), 'Sur 2': stats(9, 9, 0, 0), Centro: stats(24, 23, 1, 0), Oeste: stats(24, 20, 4, 0),
+      }),
+      B: zones(),
+      C: zones({
+        'Norte 1': stats(81, 75, 5, 1), 'Norte 2': stats(3, 3, 0, 0), 'Este 1': stats(70, 56, 13, 1), 'Este 2': stats(54, 54, 0, 0),
+        'Sur 1': stats(49, 46, 3, 0), 'Sur 2': stats(16, 12, 4, 0), Centro: stats(34, 32, 2, 0), Oeste: stats(60, 58, 2, 0),
+      }),
+      D: zones(),
+      E: zones({
+        'Norte 1': stats(30, 29, 1, 0), 'Norte 2': stats(2, 1, 1, 0), 'Este 1': stats(41, 40, 1, 0), 'Este 2': stats(28, 28, 0, 0),
+        'Sur 1': stats(21, 20, 1, 0), 'Sur 2': stats(14, 10, 4, 0), Centro: stats(20, 20, 0, 0), Oeste: stats(29, 28, 1, 0),
+      }),
+      F: zones({
+        'Norte 1': stats(12, 9, 3, 0), 'Este 1': stats(24, 13, 10, 1), 'Este 2': stats(12, 12, 0, 0), 'Sur 1': stats(10, 8, 1, 1),
+        'Sur 2': stats(3, 3, 0, 0), Centro: stats(6, 5, 1, 0), Oeste: stats(16, 14, 1, 1),
+      }),
+    },
+    zoneBreakdownNote: 'Los eventos sin cuadrante y sin recurso se excluyen de los totales.',
+  },
+  {
     id: '2026-11-30_2026-12-01',
     label: '30/11 – 01/12',
     startDate: '2026-11-30',
@@ -28,30 +65,30 @@ export const twoDayResourceReports = [
     zoneSectionTitle: 'MÓVILES SIN ASIGNAR POR FRECUENCIA',
     shifts: [
       { shift: 'A', ...stats() },
-      { shift: 'B', ...stats(169, 161, 8, 0) },
+      { shift: 'B', ...stats(171, 163, 8, 0) },
       { shift: 'C', ...stats() },
-      { shift: 'D', ...stats(294, 269, 21, 4) },
-      { shift: 'E', ...stats(100, 83, 11, 6) },
-      { shift: 'F', ...stats(118, 91, 22, 5) },
+      { shift: 'D', ...stats(296, 270, 22, 4) },
+      { shift: 'E', ...stats(101, 83, 12, 6) },
+      { shift: 'F', ...stats(120, 93, 22, 5) },
     ],
     zoneBreakdown: {
       A: zones(),
       B: zones({
-        'Norte 1': stats(37, 36, 1, 0), 'Este 1': stats(27, 26, 1, 0), 'Este 2': stats(28, 26, 2, 0),
-        'Sur 1': stats(19, 18, 1, 0), 'Sur 2': stats(7, 6, 1, 0), Centro: stats(21, 21, 0, 0), Oeste: stats(30, 28, 2, 0),
+        'Norte 1': stats(38, 37, 1, 0), 'Este 1': stats(27, 26, 1, 0), 'Este 2': stats(28, 26, 2, 0),
+        'Sur 1': stats(19, 18, 1, 0), 'Sur 2': stats(7, 6, 1, 0), Centro: stats(22, 22, 0, 0), Oeste: stats(30, 28, 2, 0),
       }),
       C: zones(),
       D: zones({
-        'Norte 1': stats(81, 73, 7, 1), 'Norte 2': stats(1, 1, 0, 0), 'Este 1': stats(41, 39, 1, 1), 'Este 2': stats(46, 44, 2, 0),
-        'Sur 1': stats(32, 27, 4, 1), 'Sur 2': stats(18, 18, 0, 0), Centro: stats(26, 21, 5, 0), Oeste: stats(49, 46, 2, 1),
+        'Norte 1': stats(81, 73, 7, 1), 'Norte 2': stats(1, 1, 0, 0), 'Este 1': stats(41, 39, 1, 1), 'Este 2': stats(47, 45, 2, 0),
+        'Sur 1': stats(33, 27, 5, 1), 'Sur 2': stats(18, 18, 0, 0), Centro: stats(26, 21, 5, 0), Oeste: stats(49, 46, 2, 1),
       }),
       E: zones({
         'Norte 1': stats(15, 10, 4, 1), 'Este 1': stats(23, 19, 3, 1), 'Este 2': stats(19, 15, 1, 3),
-        'Sur 1': stats(14, 14, 0, 0), 'Sur 2': stats(10, 8, 1, 1), Centro: stats(10, 10, 0, 0), Oeste: stats(9, 7, 2, 0),
+        'Sur 1': stats(14, 14, 0, 0), 'Sur 2': stats(10, 8, 1, 1), Centro: stats(10, 10, 0, 0), Oeste: stats(10, 7, 3, 0),
       }),
       F: zones({
-        'Norte 1': stats(16, 11, 5, 0), 'Este 1': stats(30, 22, 7, 1), 'Este 2': stats(17, 12, 3, 2),
-        'Sur 1': stats(16, 12, 2, 2), 'Sur 2': stats(7, 7, 0, 0), Centro: stats(10, 9, 1, 0), Oeste: stats(22, 18, 4, 0),
+        'Norte 1': stats(17, 12, 5, 0), 'Este 1': stats(30, 22, 7, 1), 'Este 2': stats(17, 12, 3, 2),
+        'Sur 1': stats(16, 12, 2, 2), 'Sur 2': stats(7, 7, 0, 0), Centro: stats(11, 10, 1, 0), Oeste: stats(22, 18, 4, 0),
       }),
     },
     zoneBreakdownNote: 'Los eventos sin cuadrante se excluyen de los totales.',
