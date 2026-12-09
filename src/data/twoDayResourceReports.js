@@ -20,6 +20,49 @@ const zones = (entries = {}) => {
 
 export const twoDayResourceReports = [
   {
+    id: '2026-12-07_2026-12-08',
+    label: '07/12 – 08/12',
+    startDate: '2026-12-07',
+    endDate: '2026-12-08',
+    zoneNames,
+    zoneSectionTitle: 'MÓVILES SIN ASIGNAR POR FRECUENCIA',
+    shifts: [
+      { shift: 'A', ...stats(100, 90, 10, 0) },
+      { shift: 'B', ...stats(92, 87, 5, 0) },
+      { shift: 'C', ...stats(140, 128, 11, 1) },
+      { shift: 'D', ...stats(162, 146, 14, 2) },
+      { shift: 'E', ...stats(264, 251, 9, 4) },
+      { shift: 'F', ...stats(40, 34, 3, 3) },
+    ],
+    zoneBreakdown: {
+      A: zones({
+        'Norte 1': stats(15, 13, 2, 0), 'Este 1': stats(24, 22, 2, 0), 'Este 2': stats(20, 16, 4, 0), 'Sur 1': stats(12, 12, 0, 0),
+        'Sur 2': stats(5, 5, 0, 0), Centro: stats(9, 8, 1, 0), Oeste: stats(15, 14, 1, 0),
+      }),
+      B: zones({
+        'Norte 1': stats(25, 24, 1, 0), 'Este 1': stats(19, 19, 0, 0), 'Este 2': stats(12, 12, 0, 0), 'Sur 1': stats(9, 8, 1, 0),
+        'Sur 2': stats(6, 4, 2, 0), Centro: stats(7, 7, 0, 0), Oeste: stats(14, 13, 1, 0),
+      }),
+      C: zones({
+        'Norte 1': stats(30, 28, 2, 0), 'Norte 2': stats(1, 1, 0, 0), 'Este 1': stats(37, 27, 9, 1), 'Este 2': stats(19, 19, 0, 0),
+        'Sur 1': stats(16, 16, 0, 0), 'Sur 2': stats(3, 3, 0, 0), Centro: stats(14, 14, 0, 0), Oeste: stats(20, 20, 0, 0),
+      }),
+      D: zones({
+        'Norte 1': stats(36, 34, 2, 0), 'Este 1': stats(41, 32, 9, 0), 'Este 2': stats(11, 11, 0, 0), 'Sur 1': stats(21, 19, 1, 1),
+        'Sur 2': stats(11, 11, 0, 0), Centro: stats(14, 13, 1, 0), Oeste: stats(28, 26, 1, 1),
+      }),
+      E: zones({
+        'Norte 1': stats(47, 43, 3, 1), 'Norte 2': stats(1, 1, 0, 0), 'Este 1': stats(73, 68, 3, 2), 'Este 2': stats(41, 41, 0, 0),
+        'Sur 1': stats(29, 28, 1, 0), 'Sur 2': stats(15, 15, 0, 0), Centro: stats(22, 22, 0, 0), Oeste: stats(36, 33, 2, 1),
+      }),
+      F: zones({
+        'Norte 1': stats(8, 7, 1, 0), 'Este 1': stats(5, 4, 0, 1), 'Este 2': stats(11, 9, 1, 1), 'Sur 1': stats(4, 4, 0, 0),
+        'Sur 2': stats(2, 1, 1, 0), Centro: stats(2, 2, 0, 0), Oeste: stats(8, 7, 0, 1),
+      }),
+    },
+    zoneBreakdownNote: 'Los eventos sin cuadrante y sin recurso se excluyen de los totales.',
+  },
+  {
     id: '2026-12-02_2026-12-03',
     label: '02/12 – 03/12',
     startDate: '2026-12-02',
