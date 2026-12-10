@@ -217,6 +217,35 @@ const november24And25Operators = [
   operator(name, shift, totalEvents, correctlyAssignedResources, incorrectlyAssignedResources, unassignedResources)
 ))
 
+const december8And9Operators = [
+  ['alex.bustos', 'B', 4, 4, 0, 0], ['celeste.suarez', 'B', 15, 11, 4, 0], ['delfina.paz', 'B', 9, 7, 2, 0],
+  ['fabricio.cabral', 'B', 18, 18, 0, 0], ['gabriel.diaz', 'B', 8, 7, 1, 0], ['gabriela.rojas', 'B', 3, 1, 2, 0],
+  ['hernan.fuentes', 'B', 3, 3, 0, 0], ['ismael.farias', 'B', 2, 2, 0, 0], ['jazmin.ramirez', 'B', 27, 27, 0, 0],
+  ['julieta.reynoso', 'B', 5, 4, 1, 0], ['julieta.rivarola', 'B', 17, 14, 3, 0], ['luisiana.unamuno', 'B', 17, 17, 0, 0],
+  ['luz.nieto', 'B', 14, 14, 0, 0], ['maria.sanchez', 'B', 4, 3, 1, 0], ['milena.quinteros', 'B', 1, 1, 0, 0],
+  ['nicolas.uliarte', 'B', 2, 2, 0, 0], ['rocio.ferreyra', 'B', 4, 4, 0, 0], ['rocio.fuentecilla', 'B', 7, 7, 0, 0],
+  ['tiziana.martinez', 'B', 15, 14, 1, 0],
+  ['ana.gomez', 'D', 46, 45, 0, 1], ['antonella.carollo', 'D', 6, 6, 0, 0], ['antonella.cueva', 'D', 14, 10, 4, 0],
+  ['cintia.ramos', 'D', 2, 2, 0, 0], ['dahyana.zamorano', 'D', 10, 8, 2, 0], ['daniela.gonzalez', 'D', 1, 1, 0, 0],
+  ['florencia.montoya', 'D', 1, 0, 1, 0], ['gabriel.aguirre', 'D', 6, 6, 0, 0], ['guadalupe.gomez', 'D', 20, 17, 3, 0],
+  ['guadalupe.nuñez', 'D', 1, 1, 0, 0], ['ismael.farias', 'D', 9, 9, 0, 0], ['ismael.zamuz', 'D', 9, 8, 1, 0],
+  ['malena.rosa', 'D', 24, 23, 1, 0], ['mateo.acosta', 'D', 24, 24, 0, 0], ['mayco.patino', 'D', 34, 30, 4, 0],
+  ['milena.quinteros', 'D', 32, 29, 3, 0], ['mondel.gomez', 'D', 18, 18, 0, 0], ['nicole.gutierrez', 'D', 1, 1, 0, 0],
+  ['regina.olmedo', 'D', 13, 13, 0, 0], ['santiago.alba', 'D', 1, 1, 0, 0], ['valeria.marquez', 'D', 2, 2, 0, 0],
+  ['veronica.paz', 'D', 30, 25, 5, 0], ['victoria.barraza', 'D', 15, 14, 1, 0], ['wilda.ponce', 'D', 6, 5, 1, 0],
+  ['abril.acosta', 'E', 4, 4, 0, 0], ['agostina.cabral', 'E', 11, 11, 0, 0], ['agostina.diaz', 'E', 10, 9, 1, 0],
+  ['alexander.montaño', 'E', 17, 15, 2, 0], ['camila.quevedo', 'E', 12, 12, 0, 0], ['facundo.barrionuevo', 'E', 9, 9, 0, 0],
+  ['milena.quinteros', 'E', 18, 18, 0, 0], ['nancy.farias', 'E', 6, 6, 0, 0], ['yamila.vega', 'E', 14, 14, 0, 0],
+  ['yazmin.abrego', 'E', 5, 5, 0, 0],
+  ['antonella.correa', 'F', 27, 25, 0, 2], ['barbara.gatica', 'F', 12, 11, 1, 0], ['daniela.gonzalez', 'F', 15, 15, 0, 0],
+  ['delia.baigorria', 'F', 13, 13, 0, 0], ['gabriel.aguirre', 'F', 19, 14, 2, 3], ['guada.gomez', 'F', 11, 10, 1, 0],
+  ['ian.farias', 'F', 1, 1, 0, 0], ['isabel.leiva', 'F', 12, 10, 2, 0], ['julian.albaro', 'F', 20, 18, 1, 1],
+  ['mondel.gomez', 'F', 8, 8, 0, 0], ['noelia.araya', 'F', 1, 1, 0, 0], ['paola.escalzo', 'F', 16, 15, 0, 1],
+  ['santiago.repiso', 'F', 22, 15, 6, 1], ['virginia.herrera', 'F', 5, 5, 0, 0],
+].map(([name, shift, totalEvents, correctlyAssignedResources, incorrectlyAssignedResources, unassignedResources]) => (
+  operator(name, shift, totalEvents, correctlyAssignedResources, incorrectlyAssignedResources, unassignedResources)
+))
+
 const december7And8Operators = [
   ['agustina.amaya', 'A', 14, 14, 0, 0], ['deborah.juarez', 'A', 8, 8, 0, 0], ['florencia.rosso', 'A', 12, 8, 4, 0],
   ['gonzalo.canut', 'A', 1, 1, 0, 0], ['luis.baigorria', 'A', 3, 3, 0, 0], ['macarena.basualdo', 'A', 11, 10, 1, 0],
@@ -399,6 +428,7 @@ const outsideNovember22And23 = outsideAdjustments([
 ])
 
 export const resourceOperatorsByPeriod = {
+  '2026-12-08_2026-12-09': december8And9Operators,
   '2026-12-07_2026-12-08': december7And8Operators,
   '2026-12-02_2026-12-03': december2And3Operators,
   '2026-11-30_2026-12-01': november30AndDecember1Operators,
