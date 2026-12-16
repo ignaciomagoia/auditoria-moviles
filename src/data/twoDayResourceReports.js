@@ -24,6 +24,12 @@ export const twoDayResourceReports = [
     label: '12/12 – 13/12',
     startDate: '2026-12-12',
     endDate: '2026-12-13',
+    pdfPeriodByShift: {
+      B: { startDate: '2026-12-12', endDate: '2026-12-13' },
+      D: { startDate: '2026-12-12', endDate: '2026-12-13' },
+      E: { startDate: '2026-12-11', endDate: '2026-12-12' },
+      F: { startDate: '2026-12-12', endDate: '2026-12-13' },
+    },
     zoneNames,
     zoneSectionTitle: 'MÓVILES SIN ASIGNAR POR FRECUENCIA',
     shifts: [

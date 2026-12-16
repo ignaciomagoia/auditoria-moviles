@@ -184,6 +184,7 @@ function TwoDayResourceReports() {
   const [periodId, setPeriodId] = useState(twoDayResourceReports[0]?.id ?? '')
   const [zone, setZone] = useState('')
   const [operatorName, setOperatorName] = useState('')
+  const [resourcePdfRequest, setResourcePdfRequest] = useState(null)
   const period = twoDayResourceReports.find((item) => item.id === periodId)
   if (!period) return <section className="two-day-reports" aria-label="Informes de recursos"><div className="summary-heading resource-report-heading"><div><p className="eyebrow">Control operativo</p><h2>Informes de recursos</h2><p>Próximamente se cargarán los datos del 14 y 15 de noviembre.</p></div></div></section>
   const operators = resourceOperatorsByPeriod[period.id] ?? []
@@ -200,6 +201,16 @@ function TwoDayResourceReports() {
   const selectZone = (event) => { setZone(event.target.value); setOperatorName('') }
   const selectOperator = (event) => { setOperatorName(event.target.value); setZone('') }
   const cards = selectedOperator ? [selectedOperator] : shifts
+  const requestResourcePdf = (data) => {
+    const suggestedPeriod = period.pdfPeriodByShift?.[data.shift] ?? period
+    setResourcePdfRequest({ period, data, zone, operatorName: selectedOperator?.name ?? '', pdfPeriod: { startDate: suggestedPeriod.startDate, endDate: suggestedPeriod.endDate } })
+  }
+  const updateResourcePdfPeriod = (field) => (event) => setResourcePdfRequest((request) => ({ ...request, pdfPeriod: { ...request.pdfPeriod, [field]: event.target.value } }))
+  const generateResourcePdf = () => {
+    if (!resourcePdfRequest?.pdfPeriod.startDate || !resourcePdfRequest.pdfPeriod.endDate) return
+    downloadTwoDayResourcePdf(resourcePdfRequest.period, resourcePdfRequest.data, resourcePdfRequest.zone, resourcePdfRequest.operatorName, resourcePdfRequest.pdfPeriod)
+    setResourcePdfRequest(null)
+  }
 
   return <section className="two-day-reports" aria-label="Informes de recursos">
     <div className="summary-heading resource-report-heading"><div><p className="eyebrow">Control operativo</p><h2>Informes de recursos</h2><p>Seleccione una franja para consultar y descargar el informe de cada turno u operador.</p></div><div className="resource-report-selects"><label>Franja de fechas<select value={periodId} onChange={selectPeriod}>{twoDayResourceReports.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>{period.zoneBreakdown && <label>Zona<select value={zone} onChange={selectZone}><option value="">Todas las zonas</option>{zoneNames.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>}{operators.length > 0 && <label className="resource-operator-picker">Ver por operador<select value={operatorName} onChange={selectOperator}><option value="">Seleccionar operador</option>{operators.map((item) => <option key={item.id} value={item.id}>{item.name} · Turno {item.shift}</option>)}</select></label>}</div></div>
@@ -210,11 +221,12 @@ function TwoDayResourceReports() {
       const incorrectPercentage = item.totalEvents ? item.incorrectlyAssignedResources / item.totalEvents * 100 : 0
       const unassignedPercentage = item.totalEvents ? item.unassignedResources / item.totalEvents * 100 : 0
       return <article className="resource-report-card" style={{ '--turn-color': TURN_COLORS[item.shift], '--turn-foreground': TURN_FOREGROUNDS[item.shift], '--turn-ink': TURN_INKS[item.shift] }} key={item.shift}>
-        <header><span className="shift-tag">{item.shift}</span><div><h3>{selectedOperator ? item.name : `Turno ${item.shift}`}</h3><p>{selectedOperator ? `Turno ${item.shift} · Recurso asignado` : zone ? `Zona ${zone}` : 'Recurso asignado'}</p></div><button className="turn-pdf" onClick={() => downloadTwoDayResourcePdf(period, item, zone, selectedOperator?.name)}><Download size={15} /> Descargar PDF</button></header>
+        <header><span className="shift-tag">{item.shift}</span><div><h3>{selectedOperator ? item.name : `Turno ${item.shift}`}</h3><p>{selectedOperator ? `Turno ${item.shift} · Recurso asignado` : zone ? `Zona ${zone}` : 'Recurso asignado'}</p></div><button className="turn-pdf" onClick={() => requestResourcePdf(item)}><Download size={15} /> Descargar PDF</button></header>
         <dl><div><dt>Total de eventos</dt><dd>{format.format(item.totalEvents)}</dd></div><div><dt>Asignados correctamente</dt><dd>{format.format(item.correctlyAssignedResources)}</dd></div><div><dt>Asignados incorrectamente</dt><dd>{format.format(item.incorrectlyAssignedResources)}</dd></div><div><dt>Móviles sin asignar</dt><dd>{format.format(item.unassignedResources)}</dd></div><div><dt>% asignación correcta</dt><dd>{compliance.toFixed(1)}%</dd></div><div><dt>% asignación incorrecta</dt><dd>{incorrectPercentage.toFixed(1)}%</dd></div><div><dt>% sin asignar</dt><dd>{unassignedPercentage.toFixed(1)}%</dd></div></dl>
       </article>
     })}</div>
     {zone && period.zoneBreakdownNote && <p className="resource-zone-note">{period.zoneBreakdownNote}</p>}
+    {resourcePdfRequest && <ResourcePdfPeriodModal request={resourcePdfRequest} onChange={updateResourcePdfPeriod} onCancel={() => setResourcePdfRequest(null)} onGenerate={generateResourcePdf} />}
   </section>
 }
 
@@ -297,6 +309,10 @@ function ChartCard({ title, children }) { return <article className="panel chart
 function PdfModal({ request, observation, onObservationChange, onCancel, onGenerate }) {
   if (!request) return null
   return <div className="pdf-modal-backdrop" role="presentation"><section className="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title"><h2 id="pdf-modal-title">Generar informe - Turno {request.shift}</h2><label htmlFor="pdf-observation">Observación del informe</label><textarea id="pdf-observation" value={observation} onChange={(event) => onObservationChange(event.target.value)} placeholder="Escriba una observación para incluir en el informe..." rows="5" autoFocus /><div className="modal-actions"><button className="modal-cancel" onClick={onCancel}>Cancelar</button><button className="primary" onClick={onGenerate}>Generar PDF</button></div></section></div>
+}
+
+function ResourcePdfPeriodModal({ request, onChange, onCancel, onGenerate }) {
+  return <div className="pdf-modal-backdrop" role="presentation"><section className="pdf-modal resource-pdf-period-modal" role="dialog" aria-modal="true" aria-labelledby="resource-pdf-period-title"><h2 id="resource-pdf-period-title">Período del PDF - Turno {request.data.shift}</h2><p>El período sugerido corresponde a los días trabajados por este turno. Podés mantenerlo o cambiarlo antes de descargar.</p><div className="pdf-period-inputs"><label>Desde<input type="date" value={request.pdfPeriod.startDate} onChange={onChange('startDate')} /></label><label>Hasta<input type="date" value={request.pdfPeriod.endDate} onChange={onChange('endDate')} /></label></div><div className="modal-actions"><button className="modal-cancel" onClick={onCancel}>Cancelar</button><button className="primary" onClick={onGenerate} disabled={!request.pdfPeriod.startDate || !request.pdfPeriod.endDate}>Generar PDF</button></div></section></div>
 }
 
 export default function App() {

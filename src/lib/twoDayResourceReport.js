@@ -17,6 +17,7 @@ const formatDate = (date) => {
 export const calculateCompliance = ({ totalEvents, correctlyAssignedResources = 0 }) => totalEvents ? correctlyAssignedResources / totalEvents * 100 : 0
 
 export const formatReportPeriod = ({ startDate, endDate }) => {
+  if (startDate === endDate) return formatDate(startDate)
   const start = Date.parse(`${startDate}T00:00:00Z`)
   const end = Date.parse(`${endDate}T00:00:00Z`)
   const daysBetween = Math.round((end - start) / 86_400_000)
@@ -44,8 +45,9 @@ const drawZoneCard = (pdf, { x, y, width, height = 31, label, value, color }) =>
   pdf.text(value, x + 5, y + height - 5)
 }
 
-export function downloadTwoDayResourcePdf(period, data, zone = '', operatorName = '') {
+export function downloadTwoDayResourcePdf(period, data, zone = '', operatorName = '', periodOverride = null) {
   const pdf = new jsPDF({ unit: 'mm', format: 'a4' })
+  const pdfPeriod = periodOverride ?? period.pdfPeriodByShift?.[data.shift] ?? period
   const color = hexToRgb(TURN_COLORS[data.shift])
   const compliance = calculateCompliance(data)
   const incorrectPercentage = data.totalEvents ? data.incorrectlyAssignedResources / data.totalEvents * 100 : 0
@@ -57,7 +59,7 @@ export function downloadTwoDayResourcePdf(period, data, zone = '', operatorName 
   if (operatorName) { pdf.setTextColor(255, 255, 255); pdf.setFontSize(8); pdf.setFont('helvetica', 'normal'); pdf.text(`Operador: ${operatorName}`, 14, 28) }
   if (zone) { pdf.setTextColor(255, 255, 255); pdf.setFontSize(8); pdf.setFont('helvetica', 'normal'); pdf.text(`Zona ${zone}`, 14, 28) }
   pdf.setTextColor(35, 49, 64); pdf.setFontSize(10); pdf.setFont('helvetica', 'bold')
-  pdf.text(`Período: ${formatReportPeriod(period)}`, 14, 45)
+  pdf.text(`Período: ${formatReportPeriod(pdfPeriod)}`, 14, 45)
   pdf.setDrawColor(...color); pdf.setLineWidth(.7); pdf.line(14, 51, 196, 51)
   pdf.setFontSize(12); pdf.text('ASIGNACIÓN DE RECURSOS', 14, 64)
 
@@ -108,5 +110,5 @@ export function downloadTwoDayResourcePdf(period, data, zone = '', operatorName 
   pdf.text('Página 1 de 1', 176, 289)
   const zoneFileName = zone ? `-zona-${zone.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : ''
   const subjectFileName = operatorName ? `operador-${operatorName.replace(/[^a-z0-9]+/gi, '-')}` : `turno-${data.shift.toLowerCase()}`
-  pdf.save(`informe-recursos-${subjectFileName}${zoneFileName}-${period.startDate}_${period.endDate}.pdf`)
+  pdf.save(`informe-recursos-${subjectFileName}${zoneFileName}-${pdfPeriod.startDate}_${pdfPeriod.endDate}.pdf`)
 }
