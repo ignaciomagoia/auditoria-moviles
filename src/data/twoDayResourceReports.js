@@ -20,6 +20,43 @@ const zones = (entries = {}) => {
 
 export const twoDayResourceReports = [
   {
+    id: '2026-12-20_2026-12-21',
+    label: '20/12 – 21/12',
+    startDate: '2026-12-20',
+    endDate: '2026-12-21',
+    zoneNames,
+    zoneSectionTitle: 'MÓVILES SIN ASIGNAR POR FRECUENCIA',
+    shifts: [
+      { shift: 'A', ...stats() },
+      { shift: 'B', ...stats(229, 218, 10, 1) },
+      { shift: 'C', ...stats() },
+      { shift: 'D', ...stats(314, 304, 6, 4) },
+      { shift: 'E', ...stats(265, 249, 10, 6) },
+      { shift: 'F', ...stats(179, 163, 12, 4) },
+    ],
+    zoneBreakdown: {
+      A: zones(),
+      B: zones({
+        'Norte 1': stats(38, 33, 4, 1), 'Norte 2': stats(1, 0, 1, 0), 'Este 1': stats(45, 45, 0, 0), 'Este 2': stats(43, 43, 0, 0),
+        'Sur 1': stats(18, 18, 0, 0), 'Sur 2': stats(17, 16, 1, 0), Centro: stats(24, 24, 0, 0), Oeste: stats(43, 39, 4, 0),
+      }),
+      C: zones(),
+      D: zones({
+        'Norte 1': stats(66, 65, 1, 0), 'Norte 2': stats(1, 1, 0, 0), 'Este 1': stats(79, 73, 4, 2), 'Este 2': stats(40, 39, 0, 1), 'Sur 1': stats(30, 28, 1, 1),
+        'Sur 2': stats(16, 16, 0, 0), Centro: stats(34, 34, 0, 0), Oeste: stats(48, 48, 0, 0),
+      }),
+      E: zones({
+        'Norte 1': stats(50, 44, 3, 3), 'Norte 2': stats(4, 2, 2, 0), 'Este 1': stats(57, 56, 1, 0), 'Este 2': stats(44, 44, 0, 0),
+        'Sur 1': stats(28, 23, 3, 2), 'Sur 2': stats(16, 16, 0, 0), Centro: stats(31, 29, 1, 1), Oeste: stats(35, 35, 0, 0),
+      }),
+      F: zones({
+        'Norte 1': stats(26, 23, 3, 0), 'Norte 2': stats(1, 1, 0, 0), 'Este 1': stats(45, 41, 1, 3), 'Este 2': stats(24, 21, 3, 0),
+        'Sur 1': stats(17, 16, 1, 0), 'Sur 2': stats(9, 9, 0, 0), Centro: stats(26, 23, 2, 1), Oeste: stats(31, 29, 2, 0),
+      }),
+    },
+    zoneBreakdownNote: 'Los eventos sin cuadrante y sin recurso se excluyen de los totales.',
+  },
+  {
     id: '2026-12-19_2026-12-20',
     label: '19/12 – 20/12',
     startDate: '2026-12-19',
