@@ -13,6 +13,7 @@ const timeLabel = (seconds) => {
 const details = {
   '2026-12-26_2026-12-27': {
     B: { days: [], averageSeconds: [77, 45, 76] },
+    F: { days: [], averageSeconds: [88.5, 77.5, 124.5] },
     D: {
       days: [
         { title: '26 DE DICIEMBRE', rows: [
