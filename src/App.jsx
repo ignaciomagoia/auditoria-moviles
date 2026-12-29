@@ -5,7 +5,8 @@ import { excludeReplacedDailyRecords, normalizeText, parseWorkbook } from './lib
 import { downloadShiftPdf } from './lib/report'
 import { twoDayResourceReports } from './data/twoDayResourceReports.js'
 import { resourceOperatorsByPeriod } from './data/resourceOperators.js'
-import { calculateCompliance, downloadTwoDayResourcePdf } from './lib/twoDayResourceReport.js'
+import { calculateCompliance } from './lib/twoDayResourceReport.js'
+import { downloadResourcePdf } from './lib/resourcePdfDesign.js'
 import { parseIncidentReports } from './lib/incidentReports.js'
 
 const TURNOS = ['A', 'B', 'C', 'D', 'E', 'F']
@@ -208,7 +209,7 @@ function TwoDayResourceReports() {
   const updateResourcePdfPeriod = (field) => (event) => setResourcePdfRequest((request) => ({ ...request, pdfPeriod: { ...request.pdfPeriod, [field]: event.target.value } }))
   const generateResourcePdf = () => {
     if (!resourcePdfRequest?.pdfPeriod.startDate || !resourcePdfRequest.pdfPeriod.endDate) return
-    downloadTwoDayResourcePdf(resourcePdfRequest.period, resourcePdfRequest.data, resourcePdfRequest.zone, resourcePdfRequest.operatorName, resourcePdfRequest.pdfPeriod)
+    downloadResourcePdf(resourcePdfRequest.period, resourcePdfRequest.data, resourcePdfRequest.zone, resourcePdfRequest.operatorName, resourcePdfRequest.pdfPeriod)
     setResourcePdfRequest(null)
   }
 
