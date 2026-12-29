@@ -6,9 +6,9 @@ const dark = [26, 49, 68], muted = [68, 91, 108]
 const number = new Intl.NumberFormat('es-AR')
 const percent = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 const timeLabel = (seconds) => {
-  const whole = Math.floor(seconds)
+  const whole = Math.round(seconds)
   const formatted = [Math.floor(whole / 3600), Math.floor(whole / 60) % 60, whole % 60].map((n) => String(n).padStart(2, '0')).join(':')
-  return seconds % 1 ? `${formatted},5` : formatted
+  return formatted
 }
 const details = {
   '2026-12-26_2026-12-27': {
@@ -86,11 +86,11 @@ export function downloadResourcePdf(period, data, zone = '', operatorName = '', 
     }
     line('TIEMPOS PROMEDIO', 14, y + 3, 10, true); y += 7
     box(14, y, 182, 22, [235, 243, 245])
-    const total = detail.averageSeconds.reduce((sum, seconds) => sum + seconds, 0)
+    const total = detail.averageSeconds.reduce((sum, seconds) => sum + Math.round(seconds), 0)
     const labels = ['Creación – derivación', 'Derivación – despacho', 'Despacho – asignación']
     detail.averageSeconds.forEach((seconds, i) => { const x = 18 + i * 45; line(labels[i], x, y + 7, 6.8, true, accent); line(timeLabel(seconds), x, y + 16, 10, true) })
     line('TOTAL', 153, y + 7, 7, true, accent); line(timeLabel(total), 153, y + 16, 10, true)
-    const meetsLimit = total <= 210
+    const meetsLimit = detail.averageSeconds.reduce((sum, seconds) => sum + seconds, 0) <= 210
     pdf.setDrawColor(...(meetsLimit ? [24, 120, 62] : [190, 41, 41])); pdf.setLineWidth(0.8)
     if (meetsLimit) { pdf.line(181, y + 13, 183, y + 15); pdf.line(183, y + 15, 187, y + 10) }
     else { pdf.line(181, y + 10, 186, y + 15); pdf.line(186, y + 10, 181, y + 15) }
