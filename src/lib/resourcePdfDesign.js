@@ -11,6 +11,22 @@ const timeLabel = (seconds) => {
   return formatted
 }
 const details = {
+  '2026-12-28_2026-12-29': {
+    A: {
+      days: [{ title: '29 DE DICIEMBRE', rows: [
+        ['156514', 'Operadora Morena Quintero registró el arribo del móvil con 41 minutos de demora.'],
+        ['156519', 'Operadora Morena Quintero registró el arribo del móvil con 31 minutos de demora.'],
+      ] }],
+      averageSeconds: [98, 48, 89.5],
+    },
+    C: {
+      days: [{ title: '28 DE DICIEMBRE', rows: [
+        ['156268', 'Operadora Morena Toledo registró el arribo del móvil con 41 minutos de demora.'],
+      ] }],
+      averageSeconds: [67, 77, 209.5],
+    },
+    E: { days: [], averageSeconds: [90.5, 79.5, 170] },
+  },
   '2026-12-26_2026-12-27': {
     B: { days: [], averageSeconds: [77, 45, 76] },
     F: { days: [], averageSeconds: [88.5, 77.5, 124.5] },
