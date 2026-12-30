@@ -20,6 +20,68 @@ const zones = (entries = {}) => {
 
 export const twoDayResourceReports = [
   {
+    id: '2026-12-28_2026-12-29',
+    label: '28/12 – 29/12',
+    startDate: '2026-12-28',
+    endDate: '2026-12-29',
+    zoneNames,
+    zoneSectionTitle: 'MÓVILES SIN ASIGNAR POR FRECUENCIA',
+    shifts: [
+      { shift: 'A', ...stats(186, 175, 11, 0) },
+      { shift: 'B', ...stats() },
+      { shift: 'C', ...stats(347, 278, 39, 30) },
+      { shift: 'D', ...stats() },
+      { shift: 'E', ...stats(202, 186, 10, 6) },
+      { shift: 'F', ...stats(95, 85, 7, 3) },
+    ],
+    zoneBreakdown: {
+      A: zones({
+        "Este 2": stats(26, 26, 0, 0),
+        "Este 1": stats(45, 42, 3, 0),
+        "Sur 1": stats(15, 15, 0, 0),
+        "Norte 1": stats(43, 38, 5, 0),
+        "Centro": stats(20, 18, 2, 0),
+        "Oeste": stats(28, 28, 0, 0),
+        "Sur 2": stats(8, 7, 1, 0),
+        "Norte 2": stats(1, 1, 0, 0),
+      }),
+      B: zones({
+      }),
+      C: zones({
+        "Oeste": stats(72, 49, 8, 15),
+        "Este 2": stats(40, 37, 1, 2),
+        "Este 1": stats(71, 55, 5, 11),
+        "Sur 1": stats(44, 35, 9, 0),
+        "Norte 1": stats(70, 62, 8, 0),
+        "Sur 2": stats(12, 9, 3, 0),
+        "Centro": stats(35, 28, 5, 2),
+        "Norte 2": stats(3, 3, 0, 0),
+      }),
+      D: zones({
+      }),
+      E: zones({
+        "Este 1": stats(47, 44, 2, 1),
+        "Este 2": stats(23, 21, 0, 2),
+        "Centro": stats(26, 24, 1, 1),
+        "Norte 1": stats(33, 27, 6, 0),
+        "Oeste": stats(40, 38, 0, 2),
+        "Sur 1": stats(22, 21, 1, 0),
+        "Sur 2": stats(11, 11, 0, 0),
+      }),
+      F: zones({
+        "Norte 1": stats(13, 10, 2, 1),
+        "Este 2": stats(9, 8, 0, 1),
+        "Centro": stats(14, 11, 2, 1),
+        "Este 1": stats(25, 23, 2, 0),
+        "Norte 2": stats(2, 2, 0, 0),
+        "Sur 1": stats(12, 11, 1, 0),
+        "Oeste": stats(15, 15, 0, 0),
+        "Sur 2": stats(5, 5, 0, 0),
+      }),
+    },
+    zoneBreakdownNote: 'Los eventos sin cuadrante y sin recurso se excluyen de los totales.',
+  },
+  {
     id: '2026-12-26_2026-12-27',
     label: '26/12 – 27/12',
     startDate: '2026-12-26',
